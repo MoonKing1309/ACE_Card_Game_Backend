@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ace-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: null
+    repo: .
+    branch: main
+    rootDir: backend
